@@ -1,0 +1,8 @@
+{
+  "name": "same-mistake",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "test": "node --test", "evaluate": "node scripts/evaluate.mjs", "start": "npx --yes http-server -p 4321 -c-1 ." }
+}

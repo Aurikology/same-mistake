@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Mistake: find the rule behind the wrong answers</title>
+<meta name="description" content="Type in a student's wrong answers. Same Mistake works out the wrong rule they are following and predicts their next wrong answer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%231d3fbb'/><path d='M4 6h8M4 10h8M10.5 3.5l-5 9' stroke='%23fff' stroke-width='1.8' fill='none'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>Same Mistake</b>
+  <div class="seg" id="topics" role="group" aria-label="Topic"></div>
+</header>
+<main>
+  <h1>Wrong answers usually follow a rule. Find it.</h1>
+  <p class="lead">A student who writes 52 − 38 = 26 isn't guessing. They took the smaller digit from the bigger one, and they'll do it again. Type in a few answers to see which rule they are using.</p>
+
+  <div class="seg modes" id="modes" role="group" aria-label="What to do">
+    <button data-mode="check">Check a student's work</button><button data-mode="play">Try to fool it</button>
+  </div>
+
+  <div class="desk">
+    <section class="sheet" aria-label="The student's answers">
+      <div id="secret" hidden></div>
+      <div id="rows"></div>
+      <div class="tools" id="tools"></div>
+    </section>
+    <section class="finding" id="finding" aria-live="polite"></section>
+  </div>
+
+  <section class="how">
+    <h2>How well does it work?</h2>
+    <p id="evaltext"></p>
+    <figure><div id="chart"></div><figcaption id="chartcap"></figcaption></figure>
+    <h2>How it decides</h2>
+    <p>The app holds a set of wrong rules as working procedures. It does each problem every wrong way, compares the results with what the student wrote, and updates the odds of each rule. It allows for the odd slip, and "no rule at all" is always one of the options. It only names a rule when it is at least 90% sure and the rule explains two or more wrong answers.</p>
+    <p>When it isn't sure, it picks the question the remaining rules disagree on most.</p>
+    <p>There is no AI model in the diagnosis, and nothing you type leaves this page.</p>
+    <h2>What it can't do</h2>
+    <p>It knows 13 wrong rules for subtraction and 5 for adding fractions. A student using a rule outside that set will show up as "no rule fits", or as a close relative. The test above used simulated students, not real ones, so treat a result as something to check with the student.</p>
+    <p>The subtraction rules come from research on children's errors: Brown and Burton (1978), "Diagnostic models for procedural bugs in basic mathematical skills", and VanLehn (1990), <i>Mind Bugs</i>.</p>
+  </section>
+</main>
+<footer><a href="https://github.com/Aurikology/same-mistake">Code and tests</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
